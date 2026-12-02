@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <ctime>
 #include "Studentas.h"
+#include "Zmogus.h"
 #include "Failai.h"
 #include "Rikiavimas.h"
 #include "Tyrimai.h"
@@ -28,6 +29,7 @@ int main() {
         cout << "6 - Tyrimas su NAUJAI sugeneruotais failais\n";
         cout << "7 - Tyrimas su JAU TURIMAIS failais\n";
         cout << "8 - Rule of Three demonstracija\n";
+        cout << "9 - Abstrakcios klases demonstracija\n";
         cout << "0 - Baigti darba\n";
         cout << "Pasirinkite: ";
 
@@ -104,6 +106,22 @@ int main() {
         }
         else if (pas == 8) {
             demonstracija();
+        }
+        else if (pas == 9) {
+            cout << "\n=== ABSTRAKCIOS KLASES DEMONSTRACIJA ===\n";
+            cout << "1. Bandome sukurti Zmogus objekta...\n";
+            cout << "// Zmogus z(\"Jonas\", \"Jonaitis\"); // SIOJE VIETOJE KOMPILIATORIUS MESTU KLAIDA!\n";
+            cout << "Klaida: cannot instantiate abstract class 'Zmogus'\n\n";
+
+            cout << "2. Bandome sukurti Studentas objekta (isvestine klase)...\n";
+            Studentas s("Jonas", "Jonaitis", {5, 6, 7}, 8);
+            cout << "Sekmingai sukurtas Studentas!\n";
+            cout << "Vardas: " << s.getVardas() << ", Pavarde: " << s.getPavarde() << "\n\n";
+
+            cout << "3. Polimorfizmas: Zmogus rodykle rodo i Studentas objekta...\n";
+            Zmogus* ptr = &s;
+            ptr->spausdinti();
+            cout << "========================================\n";
         }
     }
     return 0;
