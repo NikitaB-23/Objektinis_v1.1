@@ -10,14 +10,13 @@ int Studentas::destructorKiekis = 0;
 Studentas::Studentas() : Studentas("", "", {}, 0) {}
 
 Studentas::Studentas(const std::string& v, const std::string& p, const std::vector<int>& paz, int egz)
-    : vardas(v), pavarde(p), pazymiai(paz), egzaminas(egz),
+    : Zmogus(v, p), pazymiai(paz), egzaminas(egz),
       vidurkis(0), mediana(0), rezVid(0), rezMed(0) {
     skaiciuotiRezultatus();
 }
 
 Studentas::Studentas(const Studentas& kitas)
-    : vardas(kitas.vardas), pavarde(kitas.pavarde),
-      pazymiai(kitas.pazymiai), egzaminas(kitas.egzaminas),
+    : Zmogus(kitas), pazymiai(kitas.pazymiai), egzaminas(kitas.egzaminas),
       vidurkis(0), mediana(0), rezVid(0), rezMed(0) {
     ++copyCtorKiekis;
     skaiciuotiRezultatus();
@@ -26,8 +25,7 @@ Studentas::Studentas(const Studentas& kitas)
 Studentas& Studentas::operator=(const Studentas& kitas) {
     if (this != &kitas) {
         ++copyAssignKiekis;
-        vardas = kitas.vardas;
-        pavarde = kitas.pavarde;
+        Zmogus::operator=(kitas);
         pazymiai = kitas.pazymiai;
         egzaminas = kitas.egzaminas;
         skaiciuotiRezultatus();
@@ -55,6 +53,11 @@ void Studentas::skaiciuotiRezultatus() {
     }
     rezVid = 0.4 * vidurkis + 0.6 * egzaminas;
     rezMed = 0.4 * mediana + 0.6 * egzaminas;
+}
+
+void Studentas::spausdinti() const {
+    std::cout << std::left << std::setw(15) << vardas << std::setw(20) << pavarde
+              << std::right << std::setw(15) << std::fixed << std::setprecision(2) << rezVid << "\n";
 }
 
 std::istream& operator>>(std::istream& is, Studentas& s) {
