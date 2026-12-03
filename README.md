@@ -1,9 +1,10 @@
-# Studentų apdorojimo programa (v1.2)
+# Studentų apdorojimo programa (v1.5)
 
 ## Aprašymas
 Ši programa skirta studentų duomenų apdorojimui ir spartos analizei. Ji nuskaito studentus iš failo (arba juos sugeneruoja), apskaičiuoja galutinį balą (0.4 × vidurkis + 0.6 × egzaminas), suskirsto studentus į dvi grupes (vargšiukus < 5.0 ir kietakius ≥ 5.0) ir išveda rezultatus į atskirus failus. Programoje realizuotos trys skirtingos skirstymo strategijos, leidžiančios palyginti jų spartą su `std::vector` ir `std::list` konteineriais. 
 
 Nuo **v1.1** versijos programoje vietoj `struct` naudojama pilnavertė `class Studentas` su inkapsuliuotais duomenimis (private), getteriais, seteriais, konstruktoriais ir destruktoriumi. Nuo **v1.2** versijos klasė pilnai realizuoja **Rule of Three** taisyklę ir turi perdengtus įvesties/išvesties operatorius.
+Nuo **v1.5** versijos programa naudoja objektinio programavimo paveldėjimą. Buvo sukurta bazinė abstrakti klasė `Zmogus`, skirta bendriems žmogaus duomenims (vardui ir pavardei) saugoti. Iš jos išvesta klasė `Studentas`, kuri prideda pažymius, egzaminą ir galutinio balo skaičiavimą.
 
 ## Versijų istorija (Releases)
 
@@ -38,7 +39,14 @@ Pridėtas CMakeLists.txt instaliatorius, leidžiantis sukompiliuoti programą be
 - **I/O operatoriai:** Perdengti `operator>>` ir `operator<<`, leidžiantys patogiai skaityti ir rašyti studentų duomenis iš/į bet kokį srautą (`cin`, `cout`, failus).
 - **Demonstracija:** Pridėtas naujas meniu punktas `8`, kuris žingsnis po žingsnio parodo Rule of Three ir I/O operatorių veikimą, taip pat statinius metodų iškvietimų skaitliukus.
 
+### v1.5
+- **Paveldėjimas:** Suprojektuota bazinė abstrakti klasė `Zmogus`, skirta vardo ir pavardės saugojimui. Klasė `Studentas` pertvarkyta taip, kad paveldėtų iš `Zmogus`.
+- **Abstraktumas:** Įgyvendinta gryna virtuali funkcija (`spausdinti() = 0`), dėl kurios `Zmogus` klasės objektų sukurti negalima.
+- **Polimorfizmas:** Pridėtas naujas 9-asis meniu punktas, demonstruojantis abstrakčios klasės apribojimus ir polimorfizmo veikimą.
+- **Suderinamumas:** Užtikrinta, kad visa v1.2 versijos funkcionalumo logika (Rule of Three, I/O operatoriai, failų skaitymas) išliktų pilnai veikianti.
+
 ## Programos struktūra
+- `Zmogus.h` – abstrakti bazinė klasė žmogaus duomenims.
 - `Studentas.h` / `Studentas.cpp` – studento klasė su pilnu Rule of Three (copy ctor, copy assignment, destruktorius) ir I/O operatoriais.
 - `Strategijos.h` / `StrategijosVector.cpp` / `StrategijosList.cpp` – 3 skirstymo strategijos.
 - `CMakeLists.txt` – instaliatorius.
