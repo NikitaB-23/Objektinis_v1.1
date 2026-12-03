@@ -184,6 +184,47 @@ std::istream& operator>>(std::istream& is, Studentas& s) {
     s.setPazymiai(paz);
     return is;
 }
+```
+## Paveldėjimas ir abstrakčios klasės (v1.5)
+
+Nuo v1.5 versijos programa naudoja objektinio programavimo paveldėjimą. Buvo sukurta bazinė abstrakti klasė `Zmogus` (faile `Zmogus.h`), skirta bendriems žmogaus duomenims (vardui ir pavardei) saugoti. Iš jos išvesta klasė `Studentas`, kuri prideda pažymius, egzaminą ir galutinio balo skaičiavimą.
+
+**Svarbu:** Nepaisant klasės struktūros pakeitimų, visa v1.2 versijos logika išlieka veikianti. Tai galima patikrinti paleidus 8 punktą (Rule of Three demonstracija) arba 3-4 punktus (studentų generavimas ir atvaizdavimas).
+
+### 1. Programos veiksnumas (3 ir 4 punktai)
+
+Šios nuotraukos įrodo, kad v1.5 programoje studentų generavimas, rikiavimas ir atvaizdavimas veikia lygiai taip pat, kaip ir v1.2 versijoje.
+
+<img width="395" height="386" alt="Screenshot 2026-12-03 163505" src="https://github.com/user-attachments/assets/92fef35e-7771-4027-b8cf-8ec41c9e8846" />
+<img width="455" height="277" alt="Screenshot 2026-12-03 163514" src="https://github.com/user-attachments/assets/2aa5f644-7ea5-46da-b73e-12dfcdc42de2" />
+
+
+**Ką matome ekrane?**
+*   Pasirinkus 3 punktą, sėkmingai sugeneruojami studentai.
+*   Pasirinkus 4 punktą, studentai išrikiuojami ir atvaizduojami lentelėje. Nors `Vardas` ir `Pavardė` dabar yra `Zmogus` klasėje, programa juos teisingai pasiekia per paveldėjimą (getterius).
+*   Po lentele išvedami bendri skaitliukai (`Copy ctor`, `Copy assign`, `Destructor`), parodantys, kad Rule of Three metodai intensyviai dirbo fone.
+
+### 2. Rule of Three demonstracija (8 punktas)
+
+Šios nuotraukos įrodo, kad nepaisant to, jog klasė dabar paveldi iš `Zmogus`, trys pagrindiniai metodai veikia tobulai.
+<img width="491" height="383" alt="Screenshot 2026-12-03 163627" src="https://github.com/user-attachments/assets/6a912de1-97b1-410c-8d40-b45981937e92" />
+<img width="549" height="218" alt="Screenshot 2026-12-03 163637" src="https://github.com/user-attachments/assets/0421e716-311d-4bc7-8acc-10f3d6e52235" />
+
+
+**Ką matome ekrane?**
+*   Programa žingsnis po žingsnio atlieka Copy konstruktorių, Copy assignment ir Self-assignment.
+*   Skaitliukai (Copy ctor, Copy assign, Destructor) didėja atliekant veiksmus, o tai įrodo, kad metodai realiai kviečiami.
+*   Paskutinėje dalyje sukūrus laikiną objektą `temp`, destruktoriaus skaitliukas padidėja, įrodydamas automatinį atminties išvalymą pasibaigus scope'ui.
+
+### 3. Paveldejimo ir abstrakcijos įrodymas (9 punktas)
+
+Šis punktas įrodo, kad bazinės klasės `Zmogus` objektų sukurti negalima, o išvestinės `Studentas` – galima.
+<img width="571" height="296" alt="Screenshot 2026-12-03 163815" src="https://github.com/user-attachments/assets/caf0f4b6-f046-4ba9-89f1-03da3a04bd1b" />
+
+
+**Ką matome ekrane?**
+1. **Pirmas veiksmas:** Programa bando sukurti `Studentas` (išvestinę klasę). Kadangi ji nėra abstrakti, objektas sėkmingai sukuriamas ir ekrane išvedami jo duomenys (Jonas Jonaitis, 7.20).
+2. **Antras veiksmas:** Programa bando sukurti `Zmogus` (abstrakčią klasę). Kadangi klasė turi gryną virtualią funkciją, kūrimas nepavyksta. Programa šią klaidą pagaua per `try/catch` mechanizmą ir ekrane išveda aiškų pranešimą: *„KLAIDA: Negalima sukurti abstrakcios klases 'Zmogus' objekto!“*.
 
 
 ## 1. Įdiegimo (Instaliavimo) instrukcija
