@@ -225,3 +225,4 @@ Paleidus programą, ekrane pasirodys pagrindinis meniu. Pagrindinės funkcijos:
   * **7** – atlieka tyrimą su jau esamais failais.
   * Tyrimo metu pasirenkamas konteineris (1 - Vector, 2 - List), rikiavimo kriterijus ir rodymo būdas. Rezultatai išvedami į ekraną, o išskirstyti studentai išsaugomi naujuose .txt failuose.
 * **8 punktas (Rule of Three demonstracija):** Paleidžia žingsnis po žingsnio demonstraciją. Ji parodo, kaip veikia kopijavimo konstruktorius, priskyrimo operatorius, apsauga nuo savęs priskyrimo (self-assignment) ir kada yra iškviečiamas destruktorius. Taip pat ekrane išvedami statiniai metodų iškvietimų skaitliukai.
+* **9 punktas (Abstrakčios klasės demonstracija):** Parodo, kad bazinės `Zmogus` klasės objekto sukurti negalima, o išvestinės `Studentas` – galima.
