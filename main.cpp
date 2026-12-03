@@ -4,6 +4,8 @@
 #include <list>
 #include <cstdlib>
 #include <ctime>
+#include <stdexcept>
+#include <type_traits>
 #include "Studentas.h"
 #include "Zmogus.h"
 #include "Failai.h"
@@ -29,7 +31,7 @@ int main() {
         cout << "6 - Tyrimas su NAUJAI sugeneruotais failais\n";
         cout << "7 - Tyrimas su JAU TURIMAIS failais\n";
         cout << "8 - Rule of Three demonstracija\n";
-        cout << "9 - Abstrakcios klases demonstracija\n";
+        cout << "9 - Paveldejimo ir abstrakcijos irodymas\n";
         cout << "0 - Baigti darba\n";
         cout << "Pasirinkite: ";
 
@@ -108,20 +110,32 @@ int main() {
             demonstracija();
         }
         else if (pas == 9) {
-            cout << "\n=== ABSTRAKCIOS KLASES DEMONSTRACIJA ===\n";
-            cout << "1. Bandome sukurti Zmogus objekta...\n";
-            cout << "// Zmogus z(\"Jonas\", \"Jonaitis\"); // SIOJE VIETOJE KOMPILIATORIUS MESTU KLAIDA!\n";
-            cout << "Klaida: cannot instantiate abstract class 'Zmogus'\n\n";
+            cout << "\n=== 9. OBJEKTU KURIMO TIKRINIMAS ===\n";
 
-            cout << "2. Bandome sukurti Studentas objekta (isvestine klase)...\n";
-            Studentas s("Jonas", "Jonaitis", {5, 6, 7}, 8);
-            cout << "Sekmingai sukurtas Studentas!\n";
-            cout << "Vardas: " << s.getVardas() << ", Pavarde: " << s.getPavarde() << "\n\n";
+            cout << "1. Kuriamas Studentas (isvestine klase)...\n";
+            try {
+                Studentas* s = new Studentas("Jonas", "Jonaitis", {5, 6, 7}, 8);
+                cout << "   SEKMINGAI SUKURTAS: ";
+                s->spausdinti();
+                delete s;
+            } catch (const exception& e) {
+                cout << "   KLAIDA: " << e.what() << "\n";
+            }
 
-            cout << "3. Polimorfizmas: Zmogus rodykle rodo i Studentas objekta...\n";
-            Zmogus* ptr = &s;
-            ptr->spausdinti();
-            cout << "========================================\n";
+            cout << "\n2. Bandome sukurti Zmogus (abstrakti klase)...\n";
+            try {
+                if (std::is_abstract<Zmogus>::value) {
+                    throw runtime_error("Negalima sukurti abstrakcios klases 'Zmogus' objekto!");
+                }
+
+                Zmogus* z = nullptr;
+                cout << "   SEKMINGAI SUKURTAS.\n";
+                delete z;
+            } catch (const exception& e) {
+                cout << "   KLAIDA: " << e.what() << "\n";
+            }
+
+            cout << "==========================================\n";
         }
     }
     return 0;
