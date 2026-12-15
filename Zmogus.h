@@ -44,7 +44,7 @@ public:
      * @brief Grąžina pavardę.
      * @return Pavardė
      */
-    std::string getPavarde() const { return pavarde; }
+    std::string getPavarde() const { return pavarde; } 
 
     /**
      * @brief Nustato vardą.
