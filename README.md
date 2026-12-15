@@ -1,4 +1,4 @@
-# Studentų apdorojimo programa (v1.5)
+# Studentų apdorojimo programa (v2.0)
 
 ## Aprašymas
 Ši programa skirta studentų duomenų apdorojimui ir spartos analizei. Ji nuskaito studentus iš failo (arba juos sugeneruoja), apskaičiuoja galutinį balą (0.4 × vidurkis + 0.6 × egzaminas), suskirsto studentus į dvi grupes (vargšiukus < 5.0 ir kietakius ≥ 5.0) ir išveda rezultatus į atskirus failus. Programoje realizuotos trys skirtingos skirstymo strategijos, leidžiančios palyginti jų spartą su `std::vector` ir `std::list` konteineriais. 
@@ -45,7 +45,16 @@ Pridėtas CMakeLists.txt instaliatorius, leidžiantis sukompiliuoti programą be
 - **Polimorfizmas:** Pridėtas naujas 9-asis meniu punktas, demonstruojantis abstrakčios klasės apribojimus ir polimorfizmo veikimą.
 - **Suderinamumas:** Užtikrinta, kad visa v1.2 versijos funkcionalumo logika (Rule of Three, I/O operatoriai, failų skaitymas) išliktų pilnai veikianti.
 
+  ### v2.0
+- **Unit testai:** Sukurtas `testai.cpp` failas su automatiniais testais, tikrinančiais `Studentas` klasės logiką (vidurkio, medianos skaičiavimą, Rule of Three metodus, savęs priskyrimo apsaugą) ir `Zmogus` abstraktumą. Paleidus gaunama `11 PASS, 0 FAIL`.
+- **Doxygen dokumentacija:** Į visus `.h` failus pridėti Doxygen komentarai (`/** ... */`), sugeneruota HTML dokumentacija į `docs/html/` katalogą, įtraukta `Doxyfile` konfigūracija.
+- **Repozitorijos švara:** Pridėtas `.gitignore` failas, pašalinantis kompiliavimo failus (`build/`, `*.exe`, `*.obj`), IDE šiukšles ir sugeneruotus `.txt` duomenų failus.
+- **CMake:** Atnaujintas `CMakeLists.txt` su atskiru testų target'u.
+
 ## Programos struktūra
+- `testai.cpp` – unit testai (v2.0).
+- `Doxyfile` – Doxygen konfigūracija (v2.0).
+- `docs/html/` – sugeneruota Doxygen HTML dokumentacija (v2.0).
 - `Zmogus.h` – abstrakti bazinė klasė žmogaus duomenims.
 - `Studentas.h` / `Studentas.cpp` – studento klasė su pilnu Rule of Three (copy ctor, copy assignment, destruktorius) ir I/O operatoriais.
 - `Strategijos.h` / `StrategijosVector.cpp` / `StrategijosList.cpp` – 3 skirstymo strategijos.
@@ -226,6 +235,42 @@ Nuo v1.5 versijos programa naudoja objektinio programavimo paveldėjimą. Buvo s
 1. **Pirmas veiksmas:** Programa bando sukurti `Studentas` (išvestinę klasę). Kadangi ji nėra abstrakti, objektas sėkmingai sukuriamas ir ekrane išvedami jo duomenys (Jonas Jonaitis, 7.20).
 2. **Antras veiksmas:** Programa bando sukurti `Zmogus` (abstrakčią klasę). Kadangi klasė turi gryną virtualią funkciją, kūrimas nepavyksta. Programa šią klaidą pagaua per `try/catch` mechanizmą ir ekrane išveda aiškų pranešimą: *„KLAIDA: Negalima sukurti abstrakcios klases 'Zmogus' objekto!“*.
 
+---
+
+
+## Unit testai ir Doxygen dokumentacija (v2.0)
+
+### Unit testai
+
+Programoje realizuoti automatiniai unit testai (`testai.cpp`), tikrinantys pagrindinę `Studentas` klasės logiką. Testai paleidžiami atskirai nuo pagrindinės programos.
+
+**Testuojamos sritys:**
+- Vardo ir pavardės nuskaitymas
+- Galutinio balo skaičiavimas pagal vidurkį
+- Medianos skaičiavimas
+- Kopijavimo konstruktorius (Rule of Three)
+- Priskyrimo operatorius ir apsauga nuo savęs priskyrimo (self-assignment)
+- `Zmogus` klasės abstraktumas (`std::is_abstract`)
+
+**Rezultatai:**
+
+<img width="683" height="310" alt="Screenshot 2026-12-15 163701" src="https://github.com/user-attachments/assets/d1ec4c06-057a-40d5-8293-0ccfe5609cc6" />
+
+
+Paleidus testus gaunama: `11 PASS, 0 FAIL`.
+
+### Doxygen dokumentacija
+
+Dokumentacija sugeneruota naudojant Doxygen įrankį iš kodo komentarų. HTML dokumentacija įkelta į `docs/html/` katalogą.
+
+
+Dokumentacijoje aprašytos klasės `Zmogus` ir `Studentas`, jų metodai, laukai ir paveldėjimo ryšiai.
+
+<img width="956" height="453" alt="Screenshot 2026-12-15 164933" src="https://github.com/user-attachments/assets/47a2f1e6-62a0-4cce-97af-9a4fe7ca3306" />
+
+
+<img width="958" height="457" alt="Screenshot 2026-12-15 165015" src="https://github.com/user-attachments/assets/b6d3aaf0-e9ea-43b4-8f46-0386eae7737a" />
+
 
 ## 1. Įdiegimo (Instaliavimo) instrukcija
 
@@ -252,6 +297,13 @@ set PATH=%PATH%;C:\Program Files\CMake\bin
 cmake -B build -G "MinGW Makefiles"
 cmake --build build
 build\programa.exe
+
+3. Testinio failo paleidimas
+set PATH=%PATH%;C:\Program Files\CodeBlocks\MinGW\bin
+g++ -std=c++17 testai.cpp Studentas.cpp -I. -o testai.exe
+testai.exe
+4. Doxygen dokumentacijai sugeneruoti
+"C:\Program Files\doxygen\bin\doxygen.exe" Doxyfile
 ```
 ## 2. Naudojimosi instrukcija
 
