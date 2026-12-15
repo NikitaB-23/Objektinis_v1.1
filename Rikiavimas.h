@@ -1,3 +1,8 @@
+/**
+ * @file Rikiavimas.h
+ * @brief Studentų rikiavimo funkcijos.
+ */
+
 #ifndef RIKIAVIMAS_H_INCLUDED
 #define RIKIAVIMAS_H_INCLUDED
 
@@ -6,10 +11,20 @@
 #include <vector>
 #include <list>
 
+/**
+ * @brief Rikiuoja studentų vektorių pagal nurodytą kriterijų ir tvarką.
+ * @param studentai Studentų vektorius
+ * @param kriterijus Rikiavimo kriterijus ("vardas", "pavarde", "galutinis")
+ * @param tvarka Rikiavimo tvarka (didejimo arba mazejimo)
+ */
 void rikiuotiStudentus(std::vector<Studentas>& studentai, const std::string& kriterijus, Tvarka tvarka);
-void rikiuotiStudentus(std::list<Studentas>& studentai, const std::string& kriterijus, Tvarka tvarka);
 
-void skirstytiStudentus(std::vector<Studentas>& studentai, std::vector<Studentas>& vargsai, std::vector<Studentas>& kietiakiai);
-void skirstytiStudentus(std::list<Studentas>& studentai, std::list<Studentas>& vargsai, std::list<Studentas>& kietiakiai);
+/**
+ * @brief Rikiuoja studentų sąrašą pagal nurodytą kriterijų ir tvarką.
+ * @param studentai Studentų sąrašas
+ * @param kriterijus Rikiavimo kriterijus
+ * @param tvarka Rikiavimo tvarka
+ */
+void rikiuotiStudentus(std::list<Studentas>& studentai, const std::string& kriterijus, Tvarka tvarka);
 
 #endif
