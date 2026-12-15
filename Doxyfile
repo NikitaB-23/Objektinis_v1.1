@@ -5,7 +5,7 @@ RECURSIVE              = YES
 EXCLUDE                = build \
                          docs \
                          tests
-FILE_PATTERNS          = *.cpp *.h
+FILE_PATTERNS = *.cpp *.h *.md
 USE_MDFILE_AS_MAINPAGE = README.md
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
